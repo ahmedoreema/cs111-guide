@@ -1,0 +1,1956 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>دليل وكويزات CS111 الكامل — لطلاب الدفعة</title>
+  <style>
+    :root {
+      --bg: #f4f6fb;
+      --surface: #ffffff;
+      --surface-alt: #f8fafc;
+      --border: #e2e8f0;
+      --text: #0f172a;
+      --text-muted: #475569;
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --green: #16a34a;
+      --green-bg: #dcfce7;
+      --green-border: #86efac;
+      --green-text: #14532d;
+      --red: #dc2626;
+      --red-bg: #fee2e2;
+      --red-border: #fca5a5;
+      --red-text: #7f1d1d;
+      --amber: #d97706;
+      --amber-bg: #fef3c7;
+      --amber-border: #fcd34d;
+      --amber-text: #78350f;
+      --code-bg: #0f172a;
+      --code-text: #e2e8f0;
+      --radius: 14px;
+      --shadow: 0 4px 16px rgba(15, 23, 42, 0.06);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Tahoma", "Arial", sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.75;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .topbar {
+      background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 60%, #2563eb 100%);
+      color: #fff;
+      padding: 18px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      box-shadow: 0 6px 20px rgba(15, 23, 42, 0.18);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand h1 {
+      font-size: 1.25rem;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+    }
+    .brand p {
+      font-size: 0.85rem;
+      color: #bfdbfe;
+      margin-top: 2px;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .nav-btn {
+      border: 1px solid rgba(255,255,255,0.28);
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: inherit;
+    }
+    .nav-btn:hover { background: rgba(255,255,255,0.24); }
+    .nav-btn.active {
+      background: #fff;
+      color: #1e3a8a;
+      border-color: #fff;
+    }
+
+    /* Progress strip */
+    .progress-strip {
+      max-width: 1180px;
+      margin: 14px auto 0;
+      padding: 0 16px;
+    }
+    .progress-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 18px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .progress-info {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+    }
+    .stat-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      font-weight: 700;
+    }
+    .progress-bar-wrap {
+      flex: 1;
+      min-width: 180px;
+      max-width: 320px;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .progress-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #2563eb, #16a34a);
+      transition: width 0.35s ease;
+    }
+
+    /* Main Layout */
+    .layout {
+      max-width: 1180px;
+      margin: 16px auto 40px;
+      padding: 0 16px;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 18px;
+      align-items: start;
+    }
+    .layout.single-col {
+      grid-template-columns: 1fr;
+    }
+
+    /* Sidebar */
+    .sidebar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      box-shadow: var(--shadow);
+      position: sticky;
+      top: 96px;
+    }
+    .sidebar-title {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: var(--text-muted);
+      margin-bottom: 10px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .day-label {
+      font-size: 0.72rem;
+      font-weight: 800;
+      color: var(--primary);
+      background: var(--primary-soft);
+      padding: 2px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin: 10px 0 6px;
+    }
+    .ch-item {
+      width: 100%;
+      text-align: right;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 10px;
+      margin-bottom: 4px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: all 0.15s;
+      font-family: inherit;
+      color: var(--text);
+    }
+    .ch-item:hover { background: var(--surface-alt); border-color: var(--border); }
+    .ch-item.active {
+      background: var(--primary-soft);
+      border-color: #93c5fd;
+      color: var(--primary-dark);
+      font-weight: 700;
+    }
+    .ch-item-meta { display: flex; flex-direction: column; gap: 1px; }
+    .ch-item-name { font-size: 0.85rem; line-height: 1.35; }
+    .ch-item-sub { font-size: 0.72rem; color: var(--text-muted); direction: ltr; text-align: right; }
+    .ch-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .badge-none { background: #f1f5f9; color: #64748b; }
+    .badge-weak { background: var(--red-bg); color: var(--red-text); border: 1px solid var(--red-border); }
+    .badge-mid { background: var(--amber-bg); color: var(--amber-text); border: 1px solid var(--amber-border); }
+    .badge-strong { background: var(--green-bg); color: var(--green-text); border: 1px solid var(--green-border); }
+
+    /* Content Card */
+    .content-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .ch-header {
+      border-bottom: 2px solid var(--primary-soft);
+      padding-bottom: 16px;
+      margin-bottom: 20px;
+    }
+    .ch-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+    .ch-tag {
+      font-size: 0.76rem;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: var(--primary-dark);
+    }
+    .ch-tag.day { background: #fef3c7; color: #92400e; }
+    .ch-header h2 {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.35;
+    }
+    .ch-header .en-sub {
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      direction: ltr;
+      text-align: right;
+      margin-top: 2px;
+    }
+
+    /* Explanation Sections */
+    .analogy-box {
+      background: linear-gradient(135deg, #eff6ff 0%, #f0f9ff 100%);
+      border-right: 4px solid var(--primary);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin-bottom: 20px;
+    }
+    .analogy-box h3 {
+      font-size: 0.95rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .section-block {
+      margin-bottom: 22px;
+    }
+    .section-block h3 {
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #1e293b;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .section-block p {
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+      color: #1e293b;
+    }
+    .section-block ul, .section-block ol {
+      padding-right: 20px;
+      margin-bottom: 10px;
+      font-size: 0.94rem;
+    }
+    .section-block li { margin-bottom: 6px; }
+
+    .en-term {
+      direction: ltr;
+      unicode-bidi: embed;
+      font-weight: 700;
+      color: #1e40af;
+      background: #eff6ff;
+      padding: 1px 5px;
+      border-radius: 5px;
+      font-size: 0.88em;
+    }
+
+    pre.code-box {
+      direction: ltr;
+      text-align: left;
+      background: var(--code-bg);
+      color: var(--code-text);
+      padding: 14px 16px;
+      border-radius: 10px;
+      overflow-x: auto;
+      font-family: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+      font-size: 0.86rem;
+      line-height: 1.65;
+      margin: 10px 0 12px;
+      border: 1px solid #1e293b;
+    }
+
+    code.inline {
+      direction: ltr;
+      unicode-bidi: embed;
+      background: #e2e8f0;
+      color: #0f172a;
+      padding: 1px 5px;
+      border-radius: 4px;
+      font-family: Consolas, Menlo, monospace;
+      font-size: 0.88em;
+    }
+
+    .table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+    table.info-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+      min-width: 380px;
+    }
+    table.info-table th, table.info-table td {
+      border: 1px solid var(--border);
+      padding: 9px 11px;
+      text-align: right;
+      vertical-align: top;
+    }
+    table.info-table th {
+      background: #f1f5f9;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    table.info-table tr:nth-child(even) td { background: #f8fafc; }
+
+    .trap-box {
+      background: #fffbeb;
+      border: 1px solid var(--amber-border);
+      border-right: 4px solid var(--amber);
+      border-radius: 10px;
+      padding: 14px 16px;
+      margin: 18px 0;
+    }
+    .trap-box h3 {
+      font-size: 0.96rem;
+      color: #92400e;
+      margin-bottom: 6px;
+    }
+    .trap-box ul { padding-right: 18px; font-size: 0.91rem; color: #78350f; }
+    .trap-box li { margin-bottom: 5px; }
+
+    /* Quiz Section */
+    .quiz-section {
+      margin-top: 28px;
+      padding-top: 22px;
+      border-top: 2px dashed var(--border);
+    }
+    .quiz-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .quiz-header h3 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: #0f172a;
+    }
+    .quiz-score-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 800;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .q-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    .q-card.state-correct {
+      border-color: var(--green-border);
+      background: #f0fdf4;
+    }
+    .q-card.state-wrong {
+      border-color: var(--red-border);
+      background: #fef2f2;
+    }
+    .q-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .q-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      background: var(--primary-soft);
+      padding: 2px 9px;
+      border-radius: 6px;
+    }
+    .q-topic {
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+    .q-text {
+      font-size: 0.96rem;
+      font-weight: 700;
+      color: #0f172a;
+      margin-bottom: 10px;
+    }
+    .options-grid {
+      display: grid;
+      gap: 8px;
+    }
+    .opt-btn {
+      width: 100%;
+      text-align: right;
+      padding: 10px 13px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      background: #fff;
+      color: #0f172a;
+      font-size: 0.92rem;
+      font-family: inherit;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: all 0.15s;
+    }
+    .opt-btn:hover:not(:disabled) {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+    }
+    .opt-btn:disabled { cursor: default; }
+    .opt-btn.opt-correct {
+      background: var(--green-bg) !important;
+      border-color: var(--green) !important;
+      color: var(--green-text) !important;
+      font-weight: 800;
+    }
+    .opt-btn.opt-wrong {
+      background: var(--red-bg) !important;
+      border-color: var(--red) !important;
+      color: var(--red-text) !important;
+      font-weight: 800;
+    }
+    .opt-btn.opt-dim { opacity: 0.65; }
+    .opt-status {
+      font-size: 0.82rem;
+      font-weight: 800;
+      padding: 2px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+    .status-green { background: var(--green); color: #fff; }
+    .status-red { background: var(--red); color: #fff; }
+
+    .feedback-box {
+      margin-top: 10px;
+      padding: 10px 13px;
+      border-radius: 9px;
+      font-size: 0.89rem;
+      line-height: 1.65;
+      display: none;
+    }
+    .feedback-box.show { display: block; }
+    .feedback-box.ok {
+      background: var(--green-bg);
+      color: var(--green-text);
+      border: 1px solid var(--green-border);
+    }
+    .feedback-box.err {
+      background: var(--red-bg);
+      color: var(--red-text);
+      border: 1px solid var(--red-border);
+    }
+
+    /* Buttons Footer */
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+      transition: all 0.15s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-secondary { background: #e2e8f0; color: #1e293b; }
+    .btn-secondary:hover { background: #cbd5e1; }
+    .btn-danger-outline {
+      background: #fff;
+      color: var(--red);
+      border: 1px solid var(--red-border);
+    }
+    .btn-danger-outline:hover { background: var(--red-bg); }
+    .btn-success { background: var(--green); color: #fff; }
+    .btn-success:hover { background: #15803d; }
+
+    /* Analytics / Weak Points View */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 22px;
+    }
+    .kpi-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .kpi-label { font-size: 0.8rem; color: var(--text-muted); font-weight: 700; }
+    .kpi-value { font-size: 1.6rem; font-weight: 800; color: var(--text); margin-top: 4px; }
+    .kpi-sub { font-size: 0.78rem; color: var(--text-muted); margin-top: 2px; }
+
+    .bar-row {
+      margin-bottom: 12px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+    }
+    .bar-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      flex-wrap: wrap;
+      font-size: 0.88rem;
+      font-weight: 700;
+    }
+    .bar-track {
+      height: 11px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      transition: width 0.4s ease;
+    }
+
+    .mistake-item {
+      background: #fef2f2;
+      border: 1px solid var(--red-border);
+      border-right: 4px solid var(--red);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+    .mistake-item strong { color: var(--red-text); }
+
+    .plan-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+    .plan-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .plan-card.exam-day {
+      background: linear-gradient(135deg, #fef3c7, #fffbeb);
+      border-color: var(--amber-border);
+    }
+    .plan-day-title {
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+    .plan-card.exam-day .plan-day-title { color: #92400e; }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { position: static; }
+      .content-card { padding: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <h1>منهج CS111 الكامل — شرح + كويزات + تحليل نقاط الضعف</h1>
+        <p>جامعة الأمير مقرن | مبني على شرائح المحاضرات (Ch 1–8 و Ch 10) | خطة 6 أيام للمراجعة الشاملة والاستعداد للاختبار</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="nav-btn active" id="tabStudy" onclick="switchView('study')">الشرح والكويزات</button>
+        <button class="nav-btn" id="tabAnalysis" onclick="switchView('analysis')">تحليل نقاط الضعف</button>
+        <button class="nav-btn" id="tabPlan" onclick="switchView('plan')">خطة الـ 6 أيام</button>
+      </div>
+    </div>
+  </header>
+
+  <div class="progress-strip">
+    <div class="progress-card">
+      <div class="progress-info">
+        <span class="stat-pill">الأسئلة المحلولة: <span id="statAnswered">0</span> / <span id="statTotal">54</span></span>
+        <span class="stat-pill" style="color: var(--green-text); background: var(--green-bg); border-color: var(--green-border);">صح: <span id="statCorrect">0</span></span>
+        <span class="stat-pill" style="color: var(--red-text); background: var(--red-bg); border-color: var(--red-border);">خطأ: <span id="statWrong">0</span></span>
+        <span class="stat-pill">الدقة: <span id="statAcc">0%</span></span>
+      </div>
+      <div class="progress-bar-wrap" title="التقدم في الكويزات">
+        <div class="progress-bar-fill" id="progressBar"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- STUDY VIEW -->
+  <main class="layout" id="viewStudy">
+    <aside class="sidebar">
+      <div class="sidebar-title">فصول المنهج (حسب خطة الأيام)</div>
+      <div id="chapterList"></div>
+    </aside>
+    <section class="content-card" id="chapterContent"></section>
+  </main>
+
+  <!-- ANALYSIS VIEW -->
+  <main class="layout single-col hidden" id="viewAnalysis">
+    <section class="content-card" id="analysisContent"></section>
+  </main>
+
+  <!-- PLAN VIEW -->
+  <main class="layout single-col hidden" id="viewPlan">
+    <section class="content-card" id="planContent"></section>
+  </main>
+
+  <script>
+    const CHAPTERS = [
+      {
+        id: "ch1",
+        num: "Ch 1",
+        day: "اليوم 1 — الجمعة 18 ديسمبر",
+        title: "مقدمة في الحاسب وحل المشكلات والخوارزميات",
+        enTitle: "Introduction to Computers & Problem-Solving",
+        analogy: "تخيل شرح خطوات سلق البيض لشخص لم يدخل مطبخاً من قبل. الحاسب يشبه هذا المثال تماماً: سريع جداً، لكنه لا يفهم التلميح؛ بل يحتاج إلى خطوات مرتبة وواضحة من START إلى STOP بدون أي غموض — وهذه هي الخوارزمية (Algorithm).",
+        sections: [
+          {
+            heading: "1. مكونات الحاسب (Hardware & Software)",
+            html: `
+              <p>الحاسب جهاز إلكتروني يخزن البيانات ويعالجها، ويتكون من قسمين: <span class="en-term">Hardware</span> (الأجزاء الملموسة مثل الكيبورد والشاشة والـ CPU) و<span class="en-term">Software</span> (البرامج والأوامر غير الملموسة التي تتحكم في الهاردوير).</p>
+              <div class="table-wrap">
+                <table class="info-table">
+                  <thead><tr><th>المكوّن</th><th>وظيفته ببساطة</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="en-term">CPU</span></td><td>عقل الحاسب؛ فيه 3 أجزاء رئيسية: <strong>ALU</strong> (العمليات الحسابية والمنطقية بالنظام الثنائي 0/1)، <strong>Memory Unit / Registers</strong> (تخزين مؤقت سريع للبيانات أثناء المعالجة)، و<strong>CU</strong> (وحدة التحكم التي تجلب وتفكك التعليمات وتنظم التنفيذ).</td></tr>
+                    <tr><td><span class="en-term">Memory (RAM)</span></td><td>الذاكرة الرئيسية المؤقتة للبيانات والبرامج الشغالة الآن.</td></tr>
+                    <tr><td><span class="en-term">Storage Devices</span></td><td>التخزين الدائم (Hard Disk / SSD / CD).</td></tr>
+                    <tr><td><span class="en-term">Bus & Motherboard</span></td><td>الـ <span class="en-term">Bus</span> مثل شبكة الطرق التي تنقل البيانات والطاقة بين مكونات الحاسب، ومثبّت على اللوحة الأم <span class="en-term">Motherboard</span>.</td></tr>
+                    <tr><td><span class="en-term">Input / Output</span></td><td>الإدخال (Keyboard, Mouse) والإخراج (Monitor, Printer) والتواصل (Modem, NIC).</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>دورة التنفيذ (Fetch-Execute Cycle):</strong> الـ CU تجلب التعليمة من الذاكرة (Fetch) → تفكك معناها (Decode) → الـ ALU تنفذها (Execute) → النتيجة ترجع تتخزن في وحدة الذاكرة.</p>
+            `
+          },
+          {
+            heading: "2. الخوارزميات (Algorithms)، الـ Pseudocode، والـ Flowchart",
+            html: `
+              <p>علم الحاسب يتلخص في كلمتين: <strong>حل المشكلات (Problem Solving)</strong>. عشان نكتب برنامج نمر بمرحلتين: مرحلة حل المشكلة (<span class="en-term">Problem-Solving Phase</span>) ثم مرحلة التنفيذ بالكود (<span class="en-term">Implementation Phase</span>).</p>
+              <p>لتمثيل أي خوارزمية عندنا طريقتين أساسيتين:</p>
+              <ul>
+                <li><strong><span class="en-term">Pseudocode</span>:</strong> وصف شبه برمجي باللغة الإنجليزية البسيطة، كل جملة في سطر واحد، يبدأ بـ <code>START</code> وينتهي بـ <code>STOP</code>، ويجب أن يكون خالياً من الغموض (<span class="en-term">Absence of Ambiguity</span>).</li>
+                <li><strong><span class="en-term">Flowchart</span>:</strong> رسم بياني بأشكال قياسية توضح تسلسل الخطوات والقرارات.</li>
+              </ul>
+              <div class="table-wrap">
+                <table class="info-table">
+                  <thead><tr><th>الشكل في الفلوتشارت</th><th>الاستخدام</th></tr></thead>
+                  <tbody>
+                    <tr><td>الشكل البيضاوي (<span class="en-term">Oval / Terminal</span>)</td><td>البداية والنهاية (START / STOP / END).</td></tr>
+                    <tr><td>متوازي الأضلاع (<span class="en-term">Parallelogram</span>)</td><td>الإدخال والإخراج (Input / Output) مثل Read أو Print.</td></tr>
+                    <tr><td>المستطيل (<span class="en-term">Rectangle</span>)</td><td>المعالجة والحسابات (Process) مثل <code>area = length * width</code>.</td></tr>
+                    <tr><td>المعيّن (<span class="en-term">Diamond</span>)</td><td>القرار أو الشرط (Decision) يخرج منه سهمين: Yes / No (True / False).</td></tr>
+                    <tr><td>الأسهم (<span class="en-term">Flowlines</span>)</td><td>تحديد اتجاه سير الخطوات.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>مثال تتبع خطوات (من اللاب):</strong> طالب ينجح إذا كانت درجته 60 فأكثر:</p>
+              <pre class="code-box">START
+  INPUT mark
+  IF mark >= 60 THEN
+      PRINT "Pass"
+  ELSE
+      PRINT "Fail"
+  ENDIF
+STOP</pre>
+            `
+          }
+        ],
+        traps: [
+          "يجب عدم الخلط بين دور ALU ودور CU: الـ ALU هي اللي تحسب وتقارن، والـ CU هي اللي «تنظّم وتجلب وتفكك» التعليمات.",
+          "الشرط (Decision) في الفلوتشارت دايماً «معيّن Diamond» وليس مستطيل؛ والمستطيل فقط للعمليات الحسابية والإسناد.",
+          "الخوارزمية الواحدة ممكن يكون لها أكثر من حل صحيح (زي مثال السيارة والأشجار في الشرائح: Solution A و Solution B كلاهما صحيح)."
+        ],
+        quiz: [
+          {
+            topic: "مكونات الـ CPU",
+            q: "أي جزء داخل وحدة المعالجة المركزية (CPU) مسؤول عن جلب التعليمة من الذاكرة وتفكيكها وتنظيم تسلسل التنفيذ؟",
+            opts: ["ALU (Arithmetic and Logic Unit)", "CU (Control Unit)", "Storage Device", "Bus"],
+            ans: 1,
+            exp: "وحدة التحكم CU (Control Unit) هي المسؤولة عن جلب التعليمات وتفكيكها وتوجيه البيانات للـ ALU. أما ALU فوظيفتها الحساب والمنطق فقط."
+          },
+          {
+            topic: "النظام والـ Motherboard",
+            q: "النظام الذي يعمل مثل «شبكة طرق» لنقل البيانات والطاقة بين مكونات الحاسب يُسمى:",
+            opts: ["Register", "Algorithm", "Bus", "RAM"],
+            ans: 2,
+            exp: "الـ Bus هو نظام التوصيل الداخلي الذي ينقل البيانات والطاقة بين الـ CPU والذاكرة وأجهزة الإدخال والإخراج، وهو مدمج في اللوحة الأم Motherboard."
+          },
+          {
+            topic: "رموز الـ Flowchart",
+            q: "في مخطط التدفق (Flowchart)، ما هو الشكل الصحيح المستخدم لتمثيل خطوة حسابية مثل: area = length * width؟",
+            opts: ["معيّن (Diamond)", "متوازي أضلاع (Parallelogram)", "مستطيل (Rectangle)", "بيضاوي (Oval)"],
+            ans: 2,
+            exp: "المستطيل (Rectangle) مخصص للعمليات الحسابية والمعالجة (Process). متوازي الأضلاع للإدخال/الإخراج، والمعيّن للقرارات والشروط."
+          },
+          {
+            topic: "رموز الـ Flowchart",
+            q: "لقراءة قيمة الدرجة (Input mark) وطباعة النتيجة (Output)، نستخدم أي شكل في الفلوتشارت؟",
+            opts: ["مستطيل (Rectangle)", "متوازي أضلاع (Parallelogram)", "معيّن (Diamond)", "دائرة صغيرة (Connector)"],
+            ans: 1,
+            exp: "متوازي الأضلاع (Parallelogram) يُستخدم دائماً لعمليات الإدخال والإخراج (Input / Output)."
+          },
+          {
+            topic: "مفهوم الخوارزمية",
+            q: "أي خاصية من التالية تُعد شرطاً أساسياً في كتابة أي خوارزمية (Algorithm) صحيحة؟",
+            opts: ["وجود حل واحد فقط لكل مشكلة", "وضوح الخطوات وعدم الغموض (Absence of Ambiguity)", "كتابتها بلغة بايثون فقط", "عدم وجود نقطة STOP"],
+            ans: 1,
+            exp: "أهم شرط في الخوارزمية هو الوضوح التام وعدم الغموض، بالإضافة لوجود نقطة بداية START ونهاية STOP. ويمكن أن يوجد أكثر من خوارزمية صحيحة لنفس المشكلة."
+          },
+          {
+            topic: "تتبع الخوارزميات",
+            q: "في خوارزمية النجاح (IF mark >= 60 THEN Pass ELSE Fail)، ما المخرج إذا أدخل الطالب الدرجة 60؟",
+            opts: ["Fail", "Pass", "خطأ لأن 60 غير مشمولة", "لا يطبع شيء"],
+            ans: 1,
+            exp: "الشرط هو >= (أكبر من أو يساوي)، إذن 60 >= 60 قيمتها True، فالمخرج هو Pass."
+          }
+        ]
+      },
+      {
+        id: "ch2",
+        num: "Ch 2",
+        day: "اليوم 1 — الجمعة 18 ديسمبر",
+        title: "تمثيل البيانات وأنظمة العد",
+        enTitle: "Data Representations & Number Systems",
+        analogy: "الحاسب ما يعرف رقم 5 أو حرف A؛ داخله ملايين المفاتيح الكهربائية الصغيرة، كل مفتاح إما مطفأ (0) أو شغال (1). عشان كذا كل شيء (أرقام، نصوص، صور، صوت) لازم يتحول إلى أصفار وواحدات قبل ما الحاسب يتعامل معه.",
+        sections: [
+          {
+            heading: "1. البت والبايت وأنظمة العد الأساسية",
+            html: `
+              <ul>
+                <li><strong><span class="en-term">Bit</span>:</strong> أصغر وحدة بيانات في الحاسب، قيمتها إما <code>0</code> أو <code>1</code>.</li>
+                <li><strong><span class="en-term">Byte</span>:</strong> مجموعة من 8 Bits (تُستخدم مثلاً لتمثيل حرف واحد في ASCII).</li>
+              </ul>
+              <div class="table-wrap">
+                <table class="info-table">
+                  <thead><tr><th>النظام</th><th>الأساس (Base)</th><th>الرموز المستخدمة</th></tr></thead>
+                  <tbody>
+                    <tr><td>العشري <span class="en-term">Decimal</span></td><td>10</td><td><code>0, 1, 2, 3, 4, 5, 6, 7, 8, 9</code></td></tr>
+                    <tr><td>الثنائي <span class="en-term">Binary</span></td><td>2</td><td><code>0, 1</code></td></tr>
+                    <tr><td>السداسي عشر <span class="en-term">Hexadecimal</span></td><td>16</td><td><code>0–9</code> ثم <code>A(10), B(11), C(12), D(13), E(14), F(15)</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+            `
+          },
+          {
+            heading: "2. قواعد التحويل بين الأنظمة (مهمة جداً في الاختبار!)",
+            html: `
+              <ul>
+                <li><strong>من Binary إلى Decimal (اضربي في قوى الـ 2 واجمعي):</strong><br/>
+                  مثال: <code>1011₂</code> → نضع الأوزان من اليمين (1, 2, 4, 8):<br/>
+                  <code>(1×8) + (0×4) + (1×2) + (1×1) = 8 + 0 + 2 + 1 = 11₁₀</code></li>
+                <li><strong>من Decimal إلى Binary (طريقة القسمة على 2 وأخذ الباقي Remainder):</strong><br/>
+                  مثال: تحويل <code>13₁₀</code>:<br/>
+                  13 ÷ 2 = 6 والباقي <strong>1</strong><br/>
+                  6 ÷ 2 = 3 والباقي <strong>0</strong><br/>
+                  3 ÷ 2 = 1 والباقي <strong>1</strong><br/>
+                  1 ÷ 2 = 0 والباقي <strong>1</strong><br/>
+                  نقرأ البواقي <strong>من تحت لفوق</strong> → <code>1101₂</code></li>
+                <li><strong>من Binary إلى Hex (التجميع الرباعي من اليمين):</strong><br/>
+                  كل <strong>4 bits</strong> تساوي رمز Hex واحد! (لأن 2⁴ = 16).<br/>
+                  مثال: <code>1101 0101₂</code> → <code>1101</code> = 13 = <strong>D</strong>، و<code>0101</code> = 5 → الناتج <code>D5₁₆</code></li>
+                <li><strong>من Hex إلى Binary:</strong> نحول كل رمز Hex إلى <strong>4 خانات ثنائية</strong> (مثلاً <code>A = 1010</code>، <code>3 = 0011</code>).</li>
+              </ul>
+            `
+          }
+        ],
+        traps: [
+          "عند التحويل من Decimal إلى Binary بطريقة القسمة، أخطر فخ هو قراءة البواقي من فوق لتحت! الصح دايماً: من آخر باقي (تحت) إلى أول باقي (فوق).",
+          "عند التحويل من Binary إلى Hex، لازم يجب بدء تجميع الـ 4 بتات من «اليمين» (LSB)، وإذا بقي أقل من 4 بتات على اليسار تُكمَّل بأصفار على اليسار.",
+          "يجب تذكّر قيم حروف Hex: A=10, B=11, C=12, D=13, E=14, F=15 (أكبر رقم فيها 15 وليس 16!)."
+        ],
+        quiz: [
+          {
+            topic: "Binary إلى Decimal",
+            q: "ما هو المكافئ العشري (Decimal) للعدد الثنائي 10110₂؟",
+            opts: ["18", "20", "22", "26"],
+            ans: 2,
+            exp: "الأوزان من اليمين: 1, 2, 4, 8, 16. الخانات اللي فيها 1 هي: 16 + 4 + 2 = 22."
+          },
+          {
+            topic: "Decimal إلى Binary",
+            q: "ما هو التمثيل الثنائي (Binary) للعدد العشري 19₁₀؟",
+            opts: ["10011₂", "11001₂", "10101₂", "10010₂"],
+            ans: 0,
+            exp: "19 = 16 + 2 + 1، إذن نضع 1 عند أوزان 16 و2 و1: الناتج 10011₂."
+          },
+          {
+            topic: "Binary إلى Hex",
+            q: "ما هو المكافئ السداسي عشر (Hexadecimal) للعدد الثنائي 1010 1111₂؟",
+            opts: ["AF₁₆", "FA₁₆", "AE₁₆", "BF₁₆"],
+            ans: 0,
+            exp: "نقسم لأربع خانات من اليمين: 1010 = 10 = A، و1111 = 15 = F. الناتج AF₁₆."
+          },
+          {
+            topic: "Hex إلى Binary",
+            q: "ما هو التمثيل الثنائي للعدد السداسي عشر 2C₁₆؟",
+            opts: ["0010 1100₂", "0010 1010₂", "0011 1100₂", "1100 0010₂"],
+            ans: 0,
+            exp: "2 في 4 بتات = 0010، و C = 12 في 4 بتات = 1100 (8+4). الناتج 0010 1100₂."
+          },
+          {
+            topic: "أنظمة العد",
+            q: "كم عدد الرموز المختلفة المستخدمة في النظام السداسي عشر (Hexadecimal) وما هو أكبر رمز فيها؟",
+            opts: ["15 رمز، وأكبرها F (15)", "16 رمز، وأكبرها F (15)", "16 رمز، وأكبرها G (16)", "10 رموز، وأكبرها 9"],
+            ans: 1,
+            exp: "النظام السداسي عشر أساسه 16 أي فيه 16 رمزاً (0 إلى 9 ثم A إلى F). لأننا نبدأ بالصفر، أكبر قيمة هي F وتساوي 15."
+          },
+          {
+            topic: "تمثيل البيانات",
+            q: "لماذا نقسم العدد الثنائي إلى مجموعات من 4 Bits عند التحويل إلى Hexadecimal؟",
+            opts: ["لأن البايت فيه 4 Bits", "لأن 2⁴ = 16 وهو أساس النظام السداسي عشر", "لأن الحاسب يفهم 4 فقط", "لتقليل حجم الشاشة"],
+            ans: 1,
+            exp: "كل 4 بتات تمثل 2⁴ = 16 احتمالاً مختلفاً (من 0000 إلى 1111)، وهذا يطابق تماماً رموز النظام السداسي عشر (0–F)."
+          }
+        ]
+      },
+      {
+        id: "ch3",
+        num: "Ch 3",
+        day: "اليوم 2 — السبت 19 ديسمبر",
+        title: "مقدمة في البرمجة ولغة بايثون",
+        enTitle: "Introduction to Python & Computer Programming",
+        analogy: "الـ Compiler مثل مترجم يترجم كتاب كامل ثم يعطيك إياه دفعة وحدة، بينما الـ Interpreter (مثل بايثون) مثل مترجم فوري يترجم جملة بجملة وينفذها فوراً في نفس اللحظة!",
+        sections: [
+          {
+            heading: "1. كيف يعمل البرنامج وأنواع لغات البرمجة",
+            html: `
+              <ul>
+                <li>البرنامج (<span class="en-term">Program / Software</span>): تعليمات مكتوبة بلغة برمجة توجه الحاسب لما يفعله.</li>
+                <li>الـ <span class="en-term">High-Level Language</span> مثل Python قريبة من لغة البشر، لكن الحاسب لا يفهم إلا لغة الآلة (<code>0</code> و<code>1</code>).</li>
+                <li><strong><span class="en-term">Compiler</span> vs <span class="en-term">Interpreter</span>:</strong> المترجم (Compiler) يترجم كامل الملف مرة واحدة إلى ملف تنفيذي (مثل C++)؛ المفسّر (Interpreter) يقرأ وينفّذ سطر بسطر (مثل <strong>Python</strong>).</li>
+                <li><strong><span class="en-term">Syntax</span>:</strong> القواعد الصارمة لكتابة لغة البرمجة. أي مخالفة فيها تسبب <code>SyntaxError</code>.</li>
+              </ul>
+            `
+          },
+          {
+            heading: "2. أوضاع تشغيل بايثون (Modes)",
+            html: `
+              <div class="table-wrap">
+                <table class="info-table">
+                  <thead><tr><th>الوضع</th><th>كيف يشتغل؟</th><th>متى نستخدمه؟</th></tr></thead>
+                  <tbody>
+                    <tr><td><span class="en-term">Interactive Mode</span></td><td>يُكتب أمر واحد عند <code>&gt;&gt;&gt;</code> وينفّذ فوراً.</td><td>لتجربة سريعة أو حساب بسيط.</td></tr>
+                    <tr><td><span class="en-term">Script Mode</span></td><td>يُكتب برنامج كامل داخل ملف <code>.py</code> (في PyCharm أو IDLE) ثم تشغّلينه.</td><td>للبرامج الحقيقية التي نريد حفظها وإعادة تشغيلها.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p>ملاحظة مهمة: <code>IDLE</code> تعني <em>Integrated Development Environment</em> (بيئة تطوير متكاملة).</p>
+            `
+          }
+        ],
+        traps: [
+          "بايثون لغة مفسّرة (Interpreted) وليست مترجمة دفعة واحدة (Compiled)، وتنفذ الكود سطر بسطر.",
+          "عند كتابة أمر خطأ في Interactive Mode يطلع الخطأ فوراً، لكن لا يمكن حفظ الكود لإعادة استخدامه إلا في Script Mode (ملف امتداده .py)."
+        ],
+        quiz: [
+          {
+            topic: "Compiler vs Interpreter",
+            q: "ما هو الفرق الأساسي بين المفسّر (Interpreter) مثل بايثون والمترجم (Compiler)؟",
+            opts: ["الـ Interpreter يترجم وينفذ الكود سطراً بسطر", "الـ Compiler يترجم سطراً بسطر", "الـ Interpreter أبطأ في التطوير ولا يعرض أخطاء", "لا يوجد فرق بينهما"],
+            ans: 0,
+            exp: "بايثون تستخدم Interpreter يقرأ وينفذ الكود سطراً بسطر. أما Compiler فيترجم البرنامج كاملاً قبل تنفيذه."
+          },
+          {
+            topic: "لغات البرمجة",
+            q: "لماذا نحتاج إلى Compiler أو Interpreter عندما نكتب برامج بلغة Python؟",
+            opts: ["لتصغير حجم الملف", "لأن الـ CPU لا تفهم إلا لغة الآلة (0 و1)", "لأن بايثون تعمل بدون ذاكرة", "لرسم الفلوتشارت تلقائياً"],
+            ans: 1,
+            exp: "الحاسب لا يفهم اللغات عالية المستوى مباشرة، فلازم تُحوَّل تعليمات بايثون إلى لغة آلة (Machine Language)."
+          },
+          {
+            topic: "مفهوم Syntax",
+            q: "ماذا يُطلق على القواعد الصارمة التي يجب اتباعها عند كتابة كود بلغة بايثون؟",
+            opts: ["Algorithm", "Syntax", "Console", "Module"],
+            ans: 1,
+            exp: "الـ Syntax هي قواعد الكتابة القانونية للغة البرمجة، وكسرها يؤدي إلى SyntaxError."
+          },
+          {
+            topic: "أوضاع بايثون",
+            q: "عند كتابة برنامج طويل مع الرغبة في حفظه وتشغيله أكثر من مرة، أي وضع يُستخدم؟",
+            opts: ["Interactive Mode", "Script Mode (.py file)", "Binary Mode", "Flowchart Mode"],
+            ans: 1,
+            exp: "وضع Script Mode يسمح بحفظ البرنامج داخل ملف .py وتشغيله في أي وقت لاحقاً."
+          },
+          {
+            topic: "بيئة التطوير",
+            q: "المكان أو الصندوق النصي الذي تظهر فيه مخرجات البرنامج للمستخدم يُسمى:",
+            opts: ["Console", "Compiler", "RAM", "ALU"],
+            ans: 0,
+            exp: "الـ Console هو نافذة الإخراج النصية التي تطبع عليها دالة print() رسائل البرنامج."
+          },
+          {
+            topic: "مكونات بايثون",
+            q: "أي لغة تُعد High-Level Programming Language من التالي؟",
+            opts: ["Machine Language (0101)", "Python", "Binary Code", "Hex Code"],
+            ans: 1,
+            exp: "Python لغة عالية المستوى (High-Level) قريبة من لغة الإنسان وتسهل قراءتها وكتابتها."
+          }
+        ]
+      },
+      {
+        id: "ch4",
+        num: "Ch 4",
+        day: "اليوم 2 — السبت 19 ديسمبر",
+        title: "البرمجة الأساسية في بايثون",
+        enTitle: "Elementary Programming",
+        analogy: "تخيل المتغيّر (Variable) كصندوق عليه اسم (label) وتحطين داخله قيمة. علامة = في بايثون مو معناها «يساوي» بالرياضيات، معناها: «احسبي اللي على اليمين وخزّنيه داخل الصندوق اللي على اليسار»!",
+        sections: [
+          {
+            heading: "1. المتغيّرات، الإدخال، الإخراج، والـ Indentation",
+            html: `
+              <ul>
+                <li><strong><span class="en-term">Assignment</span>:</strong> <code>x = 5</code> تعني تخزين 5 في <code>x</code>. ممكن إسناد أكثر من متغير معاً: <code>x, y = 1, 2</code> أو <code>i = j = k = 1</code>.</li>
+                <li><strong><span class="en-term">Indentation</span> (المسافات البادئة):</strong> في بايثون المسافات البادئة مهمة جداً في التركيب اللغوي؛ أي مسافة زائدة بدون داعي تسبب <code>IndentationError: unexpected indent</code>.</li>
+                <li><strong><span class="en-term">Comments</span>:</strong> تبدأ بعلامة <code>#</code> ويتجاهلها بايثون عند التنفيذ.</li>
+                <li><strong>قراءة المدخلات:</strong> دالة <code>input("...")</code> ترجع القيمة دائماً كنص <code>str</code>! لقراءة رقم نستخدم <code>int(input(...))</code> أو <code>float(input(...))</code> أو <code>eval(input(...))</code> (كما في أمثلة شرائح المادة).</li>
+              </ul>
+              <pre class="code-box">radius = float(input("Enter radius: "))
+area = radius * radius * 3.14159
+print("Area is", area)</pre>
+            `
+          },
+          {
+            heading: "2. العمليات الحسابية (Numeric Operators) وتحويل الأنواع",
+            html: `
+              <div class="table-wrap">
+                <table class="info-table">
+                  <thead><tr><th>العملية</th><th>المعنى</th><th>مثال ونتيجته</th></tr></thead>
+                  <tbody>
+                    <tr><td><code class="inline">/</code></td><td>قسمة عادية (<span class="en-term">Float Division</span>) — دايماً ترجع float!</td><td><code>6 / 2</code> → <code>3.0</code></td></tr>
+                    <tr><td><code class="inline">//</code></td><td>قسمة صحيحة (<span class="en-term">Integer / Floor Division</span>)</td><td><code>7 // 2</code> → <code>3</code></td></tr>
+                    <tr><td><code class="inline">%</code></td><td>باقي القسمة (<span class="en-term">Remainder / Modulus</span>)</td><td><code>7 % 2</code> → <code>1</code></td></tr>
+                    <tr><td><code class="inline">**</code></td><td>الأس (<span class="en-term">Exponentiation</span>)</td><td><code>2 ** 3</code> → <code>8</code></td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <p><strong>تحويل الأنواع:</strong> <code>int(3.9)</code> تقص الكسر وترجع <code>3</code> (لا تقرّب!). أما <code>round(3.9)</code> فتقرّب وترجع <code>4</code>.</p>
+            `
+          }
+        ],
+        traps: [
+          "الـ / دايماً ترجع float حتى لو القسمة بدون باقي! يعني 10 / 2 ناتجها 5.0 وليس 5.",
+          "انتبه للفرق بين int(x) و round(x): int(5.9) تعطي 5 لأنها تحذف الكسر فقط بدون تقريب.",
+          "الـ input() يرجع string دائماً. عند تنفيذ x = input() وبعدها x + 1 بدون تحويل، يطلع TypeError."
+        ],
+        quiz: [
+          {
+            topic: "العمليات الحسابية / و //",
+            q: "ما ناتج العبارة التالية في بايثون: print(10 / 2, 10 // 3)؟",
+            opts: ["5 3", "5.0 3", "5.0 3.33", "5 3.0"],
+            ans: 1,
+            exp: "القسمة / دايماً ترجع float فتكون 5.0، والقسمة // تحذف الكسر فتكون 3 (10 ÷ 3 = 3 والباقي 1)."
+          },
+          {
+            topic: "باقي القسمة %",
+            q: "ما ناتج: 17 % 5 + 2 ** 3؟",
+            opts: ["10", "11", "8", "14"],
+            ans: 0,
+            exp: "الأولوية للأس: 2**3 = 8. وباقي قسمة 17 على 5 هو 2 (لأن 5×3=15 ويبقى 2). إذن 2 + 8 = 10."
+          },
+          {
+            topic: "تحويل الأنواع",
+            q: "ما ناتج int(7.9) + round(7.6)؟",
+            opts: ["16", "15", "14", "15.5"],
+            ans: 1,
+            exp: "int(7.9) تقص الكسر وتساوي 7، و round(7.6) تقرّب وتساوي 8. المجموع 7 + 8 = 15."
+          },
+          {
+            topic: "دالة input()",
+            q: "إذا نفّذنا الكود x = input('Age: ') وأدخل المستخدم 20، ما نوع المتغير x؟",
+            opts: ["int", "float", "str", "bool"],
+            ans: 2,
+            exp: "دالة input() ترجع نصاً (str) دائماً حتى لو كتب المستخدم أرقاماً، إلا إذا تم تحويلها بـ int() أو float()."
+          },
+          {
+            topic: "المسافات البادئة والتعليقات",
+            q: "ما ناتج تشغيل: print('Hi') وفي السطر التالي مسافة زائدة ثم print('Bye') خارج أي شرط أو حلقة؟",
+            opts: ["يطبع Hi ثم Bye", "IndentationError", "SyntaxError بسبب #", "يتجاهل السطر الثاني"],
+            ans: 1,
+            exp: "بايثون تعتمد على المسافات البادئة (Indentation) لتحديد البلوكات، وأي مسافة زائدة بلا سبب تعطي IndentationError."
+          },
+          {
+            topic: "الإسناد المتعدد",
+            q: "بعد تنفيذ الكود: a = 5; b = 10; a, b = b, a — ما قيمة a و b على الترتيب؟",
+            opts: ["5 و 10", "10 و 5", "10 و 10", "5 و 5"],
+            ans: 1,
+            exp: "هذه طريقة بايثون لتبديل القيم (Swapping) مباشرة: تصبح a = 10 و b = 5."
+          }
+        ]
+      },
+      {
+        id: "ch5",
+        num: "Ch 5",
+        day: "اليوم 3 — الأحد 20 ديسمبر",
+        title: "الاختيارات والشروط المنطقية",
+        enTitle: "Selections (if / elif / else & Logical Operators)",
+        analogy: "الـ if-elif-else مثل «حارس البوابة»: يسأل سؤالاً، إذا كان الجواب صح (True) يدخل هذا الباب ويطلع مباشرة بدون ما يطالع باقي الأبواب. أما إذا غلط (False) ينزل للسؤال اللي بعده.",
+        sections: [
+          {
+            heading: "1. القيم المنطقية وعوامل المقارنة",
+            html: `
+              <p>النوع المنطقي <span class="en-term">bool</span> له قيمتين فقط: <code>True</code> (تساوي رقمياً <code>1</code>) و<code>False</code> (تساوي <code>0</code>). وأي رقم غير الصفر يُعتبر <code>True</code> عند تحويله بـ <code>bool()</code>.</p>
+              <p><strong>عوامل المقارنة:</strong> <code>&lt;</code>, <code>&lt;=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>==</code> (للمقارنة — تنبيه!)، و<code>!=</code> (لا يساوي).</p>
+              <p><strong>العوامل المنطقية:</strong> <code>not</code> (يعكس القيمة)، <code>and</code> (صح فقط إذا الطرفين صح)، <code>or</code> (صح إذا طرف واحد على الأقل صح).</p>
+            `
+          },
+          {
+            heading: "2. أنواع الجمل الشرطية والأولويات",
+            html: `
+              <pre class="code-box">if score >= 90:
+    grade = 'A'
+elif score >= 80:
+    grade = 'B'
+elif score >= 70:
+    grade = 'C'
+else:
+    grade = 'F'</pre>
+              <ul>
+                <li><strong>One-way <code>if</code>:</strong> تنفّذ الكود إذا الشرط صح فقط.</li>
+                <li><strong>Two-way <code>if-else</code>:</strong> مسار إذا صح، ومسار آخر إذا خطأ.</li>
+                <li><strong>Multi-way <code>if-elif-else</code>:</strong> أول شرط يتحقق يُنفَّذ وباقي الـ elif/else تُتجاهل تماماً!</li>
+                <li><strong>التعبير الشرطي المختصر (<span class="en-term">Conditional Expression</span>):</strong> <code>max_val = x if x &gt; y else y</code></li>
+                <li><strong>ترتيب الأولويات (من الأعلى للأدنى):</strong> <code>()</code> → <code>**</code> → الضرب/القسمة → الجمع/الطرح → المقارنات (<code>&lt;, ==, !=</code>) → <code>not</code> → <code>and</code> → <code>or</code>.</li>
+              </ul>
+            `
+          }
+        ],
+        traps: [
+          "الخلط بين = (إسناد) و == (مقارنة). كتابة if x = 5: تسبب SyntaxError فوراً!",
+          "لا تكتبي شروط بـ if منفصلة لما تحتاجين elif! عند كتابة if score >= 90 ثم if score >= 80 والدرجة 95، راح يطبق الشرطين معاً وتصير grade = 'B'!",
+          "انتبه لأولوية not ثم and ثم or: في True or False and False نحسب and أولاً (False)، ثم True or False = True!"
+        ],
+        quiz: [
+          {
+            topic: "تحويل القيم إلى bool",
+            q: "ما ناتج العبارة: bool(0) , bool(-5) , int(True)؟",
+            opts: ["False, False, 1", "False, True, 1", "True, True, 0", "False, True, 0"],
+            ans: 1,
+            exp: "فقط الصفر (0) يعطي False، وأي عدد آخر سواء موجب أو سالب (-5) يعطي True. و int(True) تساوي 1."
+          },
+          {
+            topic: "أولوية العوامل المنطقية",
+            q: "ما ناتج: True or False and False؟",
+            opts: ["False", "True", "SyntaxError", "None"],
+            ans: 1,
+            exp: "أولوية and أعلى من or، فنحسب (False and False) = False أولاً، ثم True or False = True."
+          },
+          {
+            topic: "if-elif-else",
+            q: "إذا كانت score = 95، فما الذي يُطبع؟\nif score >= 90: print('A')\nif score >= 80: print('B')",
+            opts: ["A فقط", "B فقط", "A ثم B", "لا يطبع شيء"],
+            ans: 2,
+            exp: "لأننا استخدمنا if الثانية منفصلة وليس elif، بايثون يفحص الشرطين وكلاهما True فيطبع A ثم B!"
+          },
+          {
+            topic: "مقارنة vs إسناد",
+            q: "أي سطر من التالي يسبب SyntaxError في بايثون؟",
+            opts: ["if x == 5:", "if x != 5:", "if x = 5:", "if x >= 5:"],
+            ans: 2,
+            exp: "علامة = المفردة للإسناد وليست للمقارنة. في الشروط يجب استخدام ==."
+          },
+          {
+            topic: "التعبير الشرطي المختصر",
+            q: "إذا كان x = 4 و y = 9، ما قيمة res في:\nres = 'Even' if (x + y) % 2 == 0 else 'Odd'",
+            opts: ["Even", "Odd", "13", "Error"],
+            ans: 0,
+            exp: "نحسب أولاً: 4 + 9 = 13. باقي قسمة 13 على 2 هو 1 (لا يساوي 0)، إذن الشرط False، فيختار القيمة بعد else وهي Odd."
+          },
+          {
+            topic: "الشروط المركبة",
+            q: "أي شرط يفحص أن الرقم n بين 1 و 100 (شاملاً الطرفين)؟",
+            opts: ["n >= 1 or n <= 100", "n >= 1 and n <= 100", "n > 1 and n < 100", "n == 1 and n == 100"],
+            ans: 1,
+            exp: "لأن الرقم لازم يحقق الشرطين معاً (أكبر أو يساوي 1 وأصغر أو يساوي 100) نستخدم and مع >= و <=."
+          }
+        ]
+      },
+      {
+        id: "ch6",
+        num: "Ch 6",
+        day: "اليوم 4 — الإثنين 21 ديسمبر",
+        title: "الحلقات التكرارية (Loops)",
+        enTitle: "while Loop, for Loop, Nested Loops, break & continue",
+        analogy: "الـ while Loop مثل شخص ينظف الغرفة طالما فيه غبار (شرط مستمر ما نعرف كم مرة بيأخذ). أما الـ for Loop مثل شخص يلف حول المضمار 5 لفات بالضبط (عدد تكرارات محدد).",
+        sections: [
+          {
+            heading: "1. حلقة while والقيمة الحارسة (Sentinel Value)",
+            html: `
+              <pre class="code-box">count = 1
+while count <= 5:
+    print(count)
+    count += 1   # مهم جداً! بدونه تصير Infinite Loop</pre>
+              <p><strong><span class="en-term">Sentinel Value</span>:</strong> قيمة خاصة يدخلها المستخدم (مثل <code>0</code> أو <code>-1</code>) لإيقاف حلقة <code>while</code> لما نكون ما نعرف عدد المدخلات مسبقاً.</p>
+            `
+          },
+          {
+            heading: "2. حلقة for ودالة range()",
+            html: `
+              <p>تعمل <code>range(start, stop, step)</code> حيث <strong>stop غير مشمولة!</strong></p>
+              <ul>
+                <li><code>range(5)</code> → <code>0, 1, 2, 3, 4</code></li>
+                <li><code>range(2, 6)</code> → <code>2, 3, 4, 5</code></li>
+                <li><code>range(1, 10, 2)</code> → <code>1, 3, 5, 7, 9</code></li>
+                <li><code>range(5, 0, -1)</code> → <code>5, 4, 3, 2, 1</code> (عدّ تنازلي)</li>
+              </ul>
+            `
+          },
+          {
+            heading: "3. break و continue والحلقات المتداخلة",
+            html: `
+              <ul>
+                <li><strong><span class="en-term">break</span>:</strong> توقف الحلقة <strong>بالكامل</strong> وتخرج منها فوراً.</li>
+                <li><strong><span class="en-term">continue</span>:</strong> تتخطى <strong>باقي الدورة الحالية فقط</strong> وترجع تفحص الشرط للدورة اللي بعدها.</li>
+                <li><strong><span class="en-term">Nested Loops</span>:</strong> حلقة داخل حلقة؛ لكل دورة من الخارجية، الحلقة الداخلية تكمل <strong>كل</strong> دوراتها.</li>
+              </ul>
+            `
+          }
+        ],
+        traps: [
+          "الرقم الثاني (stop) في range(a, b) عمره ما يدخل في التكرار! range(1, 5) تعطي 1,2,3,4 فقط (4 مرات وليس 5).",
+          "في while Loop، نسيان تحديث المتغير (count += 1) يسبب حلقة لا نهائية (Infinite Loop).",
+          "فرق break و continue في الاختبار: break تنهي الحلقة كلها، continue تقفز للدورة التالية فقط."
+        ],
+        quiz: [
+          {
+            topic: "دالة range()",
+            q: "كم مرة سيطبع الكود التالي؟\nfor i in range(1, 10, 3): print(i)",
+            opts: ["3 مرات (1, 4, 7)", "4 مرات (1, 4, 7, 10)", "2 مرات (1, 4)", "9 مرات"],
+            ans: 0,
+            exp: "نبدأ بـ 1 ونزيد 3 كل مرة قبل الوصول لـ 10: القيم هي 1، 4، 7 (3 مرات فقط لأن 10 غير مشمولة)."
+          },
+          {
+            topic: "break",
+            q: "ما ناتج: \nfor i in range(5):\n  if i == 3: break\n  print(i, end=' ')",
+            opts: ["0 1 2 3", "0 1 2", "0 1 2 4", "0 1 2 3 4"],
+            ans: 1,
+            exp: "عندما تصبح i == 3 تتوقف الحلقة بالكامل قبل الطباعة، فيطبع فقط: 0 1 2."
+          },
+          {
+            topic: "continue",
+            q: "ما ناتج:\nfor i in range(5):\n  if i == 2: continue\n  print(i, end=' ')",
+            opts: ["0 1", "0 1 3 4", "0 1 2 3 4", "3 4"],
+            ans: 1,
+            exp: "continue تتخطى الطباعة عند i == 2 فقط وتكمل باقي الأرقام، فيطبع: 0 1 3 4."
+          },
+          {
+            topic: "الحلقة اللانهائية",
+            q: "ما السبب الرئيسي لحدوث Infinite Loop في حلقة while؟",
+            opts: ["استخدام print داخل الحلقة", "بقاء شرط while دائماً True لعدم تحديث المتغير", "استخدام range()", "استخدام break"],
+            ans: 1,
+            exp: "إذا لم يتغير المتغير الموجود في الشرط ليصبح الشرط False في لحظة ما، فلن تتوقف الحلقة أبداً."
+          },
+          {
+            topic: "الحلقات المتداخلة",
+            q: "كم مرة تُنفَّذ جملة print('*') في:\nfor i in range(3):\n  for j in range(4):\n    print('*')",
+            opts: ["7 مرات", "12 مرة", "3 مرات", "4 مرات"],
+            ans: 1,
+            exp: "في الحلقات المتداخلة نضرب عدد دورات الخارجية × الداخلية: 3 × 4 = 12 مرة."
+          },
+          {
+            topic: "Sentinel Value",
+            q: "ما المقصود بـ Sentinel Value في تصميم حلقات while؟",
+            opts: ["أول رقم في الحلقة", "قيمة خاصة يدخلها المستخدم لإيقاف الإدخال والحلقة", "أعلى رقم مسموح به", "مقدار الزيادة في كل دورة"],
+            ans: 1,
+            exp: "الـ Sentinel Value (مثل إدخال -1 أو 0) هي إشارة خاصة يتوقف عندها التكرار عندما لا نعرف عدد المدخلات مسبقاً."
+          }
+        ]
+      },
+      {
+        id: "ch7",
+        num: "Ch 7",
+        day: "اليوم 4 — الإثنين 21 ديسمبر",
+        title: "الدوال (Functions) ونطاق المتغيرات",
+        enTitle: "Functions, Return Values, Arguments & Scope",
+        analogy: "تخيل الدالة (Function) مثل آلة القهوة: تبنينها مرة وحدة بخطواتها الداخلية، وبعدها كل ما احتجتي قهوة تضغطين زر واحد (Call) وتعطينها المكونات (Arguments) وترجّع لك الكوب الجاهز (Return Value).",
+        sections: [
+          {
+            heading: "1. تركيب الدالة، الـ Parameters والـ Arguments",
+            html: `
+              <pre class="code-box">def get_max(num1, num2):   # num1, num2 = Formal parameters
+    if num1 > num2:
+        return num1        # ترجّع قيمة وتنهي الدالة فوراً
+    else:
+        return num2
+
+result = get_max(10, 25)   # 10, 25 = Actual arguments</pre>
+              <ul>
+                <li>تعريف الدالة بـ <code>def</code> فقط يحفظها في الذاكرة ولا يشغّلها؛ ما تشتغل إلا عند استدعائها (<span class="en-term">Call / Invoke</span>).</li>
+                <li><strong><span class="en-term">Call Stack</span>:</strong> يعمل بنظام <strong>LIFO</strong> (آخر دالة تدخل هي أول دالة تنتهي).</li>
+                <li><strong>دالة ترجع قيمة vs Void:</strong> إذا لم يُكتب <code>return</code> في الدالة، بايثون ترجع تلقائياً القيمة <code>None</code>!</li>
+              </ul>
+            `
+          },
+          {
+            heading: "2. أنواع الوسائط (Arguments) ونطاق المتغيرات (Scope)",
+            html: `
+              <ul>
+                <li><strong><span class="en-term">Positional</span>:</strong> بالترتيب. <strong><span class="en-term">Keyword</span>:</strong> بالاسم <code>f(n=5, msg="hi")</code>. عند الخلط: <strong>Positional لازم تأتي قبل Keyword!</strong></li>
+                <li><strong><span class="en-term">Default Arguments</span>:</strong> مثل <code>def area(w=1, h=2):</code> — المعاملات بدون قيمة افتراضية تأتي <strong>قبل</strong> التي لها قيمة افتراضية.</li>
+                <li><strong><span class="en-term">Passing Immutable (numbers/strings)</span>:</strong> تعديل المعامل داخل الدالة لا يغيّر المتغير الأصلي خارجها.</li>
+                <li><strong><span class="en-term">Local vs Global Scope</span>:</strong> المتغير المحلي يُنشأ داخل الدالة ولا يُرى خارجها (<code>NameError</code>). لتعديل متغير عام داخل دالة لازم نكتب <code>global x</code> أولاً.</li>
+              </ul>
+            `
+          }
+        ],
+        traps: [
+          "فخ None الشهير: لو دالة تطبع فقط بدون return وتم استدعاء print(my_func()) راح تطبع النتيجة ثم تطبع تحتها None!",
+          "فخ UnboundLocalError: إذا عندك متغير عام x = 1 وكُتب داخل دالة x = x + 5 بدون global x، يطلع خطأ.",
+          "في خلط الوسائط: f(10, p2=4) صح، لكن f(p2=4, 10) يسبب SyntaxError!",
+          "متغير حلقة for (مثل i في for i in range(5):) يبقى موجوداً في الذاكرة بعد الحلقة بآخر قيمة له (4)."
+        ],
+        quiz: [
+          {
+            topic: "None Function",
+            q: "ماذا يطبع الكود التالي؟\ndef say_hi(): print('Hi')\nprint(say_hi())",
+            opts: ["Hi فقط", "Hi ثم None", "None فقط", "Error"],
+            ans: 1,
+            exp: "تُنفَّذ say_hi() فتطبع Hi، وبما أنها لا تحتوي return فإنها ترجع None التي تطبعها print الخارجية."
+          },
+          {
+            topic: "Positional vs Keyword",
+            q: "أي استدعاء للدالة def f(a, b, c): يسبب SyntaxError؟",
+            opts: ["f(1, 2, 3)", "f(1, c=3, b=2)", "f(a=1, 2, 3)", "f(c=3, b=2, a=1)"],
+            ans: 2,
+            exp: "القاعدة الذهبية: الوسائط الموضعية (Positional) لازم تأتي دائماً قبل الوسائط المسماة (Keyword). في f(a=1, 2, 3) جاءت 2 و3 بعد a=1!"
+          },
+          {
+            topic: "Passing Values",
+            q: "ما ناتج:\ndef inc(n): n += 1\nx = 1; inc(x); print(x)",
+            opts: ["2", "1", "None", "Error"],
+            ans: 1,
+            exp: "الأرقام غير قابلة للتعديل (immutable)، فتعديل n داخل الدالة لا يغيّر قيمة المتغير الأصلي x خارجها؛ الناتج 1."
+          },
+          {
+            topic: "Scope & global",
+            q: "إذا كان x = 1 خارج الدالة وكتبنا داخل الدالة x = x + 5 بدون استخدام global x، ماذا يحدث عند الاستدعاء؟",
+            opts: ["تصبح x = 6", "تبقى x = 1", "UnboundLocalError", "تطبع None"],
+            ans: 2,
+            exp: "بسبب وجود علامة = يعتبر بايثون x متغيراً محلياً، فيفشل عند محاولة قراءة قيمته على اليمين قبل إسنادها (UnboundLocalError)."
+          },
+          {
+            topic: "Call Stack",
+            q: "مكدس استدعاءات الدوال (Call Stack) يعمل وفق مبدأ:",
+            opts: ["FIFO (First-In, First-Out)", "LIFO (Last-In, First-Out)", "Random", "Alphabetical"],
+            ans: 1,
+            exp: "آخر دالة تُستدعى (Last-In) هي أول دالة تنتهي وتخرج من المكدس (First-Out) ليعود التحكم لمَن استدعاها."
+          },
+          {
+            topic: "نطاق متغير الحلقة",
+            q: "بعد تنفيذ:\ns = 0\nfor i in range(0, 5): s += i\nprint(i)\nما الذي يُطبع؟",
+            opts: ["NameError", "5", "4", "0"],
+            ans: 2,
+            exp: "حسب شرائح Chapter 7 في المادة، متغير حلقة for يبقى موجوداً بعد انتهاء الحلقة محتفظاً بآخر قيمة له وهي 4."
+          }
+        ]
+      },
+      {
+        id: "ch8",
+        num: "Ch 8",
+        day: "اليوم 5 — الثلاثاء 22 ديسمبر",
+        title: "النصوص والقوائم والـ Tuples",
+        enTitle: "Strings, Lists, List Comprehension & Tuples",
+        analogy: "تخيل الـ String مثل سوار خرز ملتصق ببعضه (لا يمكن تبديل خرزة وحدة مكانها — Immutable)، أما الـ List مثل رف مفتوح يمكن الإضافة والحذف والتعديل فيه مباشرة (Mutable)!",
+        sections: [
+          {
+            heading: "1. النصوص (Strings): الفهرسة والتقطيع والدوال",
+            html: `
+              <ul>
+                <li>الفهرسة تبدأ من <code>0</code> من اليسار، ومن <code>-1</code> من اليمين (آخر حرف).</li>
+                <li>التقطيع (<span class="en-term">Slicing</span>): <code>s[start:end:step]</code> (حيث <strong>end غير مشمول</strong>). لعكس أي نص: <code>s[::-1]</code>.</li>
+                <li>النصوص <strong><span class="en-term">Immutable</span></strong> (لا تقبل التعديل المباشر مثل <code>s[0] = 'A'</code> → TypeError).</li>
+                <li>أهم الطرق (Methods): <code>.lower()</code>, <code>.upper()</code>, <code>.find(sub)</code> (يرجع <code>-1</code> إذا ما لقاه), <code>.split()</code> (يحول النص إلى List), <code>" ".join(list)</code> (يجمع القائمة إلى نص).</li>
+              </ul>
+            `
+          },
+          {
+            heading: "2. القوائم (Lists)، الـ List Comprehension، والـ Tuples",
+            html: `
+              <pre class="code-box">my_list = ['a', 1, True]
+my_list.append('z')      # إضافة عنصر في النهاية
+del my_list[0]           # حذف عنصر بالفهرس
+
+# Filtered List Comprehension (من شرائح Ch8)
+caps = [c for c in "Hi There Mom" if c.isupper()]   # ['H', 'T', 'M']
+
+# Tuples: قوائم غير قابلة للتعديل (Immutable)
+t1 = (1,)   # Tuple من عنصر واحد (الفاصلة هي اللي تصنعه!)
+x  = (1)    # int عادي وليس Tuple!</pre>
+              <p><strong>فرق Method vs Function:</strong> الدالة المستقلة مثل <code>len(my_list)</code> تُستدعى باسمها، بينما الـ Method تُستدعى بالنقطة على الكائن مثل <code>my_list.append('z')</code>.</p>
+            `
+          }
+        ],
+        traps: [
+          "الفاصلة هي اللي تصنع الـ Tuple وليس الأقواس! (1,) هو Tuple لكن (1) مجرد رقم int.",
+          "الـ String والـ Tuple كلاهما Immutable (غير قابل للتعديل المباشر)؛ بينما الـ List هي الوحيدة Mutable.",
+          "طريقة find() ترجع -1 إذا لم تجد النص، ولا تعطي خطأ."
+        ],
+        quiz: [
+          {
+            topic: "Slicing في النصوص",
+            q: "إذا كان s = 'Python'، ما ناتج s[1:4] و s[::-1]؟",
+            opts: ["'yth' و 'nohtyP'", "'ytho' و 'nohtyP'", "'Pyt' و 'Python'", "'yth' و 'Python'"],
+            ans: 0,
+            exp: "الفهرس 1 هو 'y'، و2 هو 't'، و3 هو 'h' (4 غير مشمول) → 'yth'. و s[::-1] يعكس النص → 'nohtyP'."
+          },
+          {
+            topic: "Mutability",
+            q: "أي من أنواع البيانات التالية يُعد قابل للتعديل (Mutable)؟",
+            opts: ["String", "Tuple", "List", "int"],
+            ans: 2,
+            exp: "الـ List قابلة للتعديل (يمكن تغيير عناصرها بـ append أو del أو الإسناد). أما String و Tuple فغير قابلتين للتعديل."
+          },
+          {
+            topic: "Tuples",
+            q: "ما هو نوع المتغير في: t = (5)؟",
+            opts: ["tuple", "list", "int", "str"],
+            ans: 2,
+            exp: "الأقواس وحدها هنا للترتيب فقط! لإنشاء Tuple من عنصر واحد يجب وضع فاصلة: t = (5,)."
+          },
+          {
+            topic: "split و join",
+            q: "ما ناتج:\nwords = 'This is test'.split()\nwords.reverse()\nprint(' '.join(words))",
+            opts: ["tset si sihT", "test is This", "['test', 'is', 'This']", "This is test"],
+            ans: 1,
+            exp: "split() تقسم الجملة لقائمة كلمات ['This', 'is', 'test']، ثم reverse() تعكس ترتيب الكلمات، ثم join تجمعها بنص: 'test is This'."
+          },
+          {
+            topic: "List Comprehension",
+            q: "ما ناتج: [c for c in 'Hi There Mom' if c.isupper()]؟",
+            opts: ["['H', 'T', 'M']", "['h', 'i', 'e']", "['Hi', 'There', 'Mom']", "Error"],
+            ans: 0,
+            exp: "الشرط c.isupper() يختار فقط الأحرف الكبيرة، وهي H و T و M."
+          },
+          {
+            topic: "find() Method",
+            q: "ماذا ترجع 'hello'.find('z') في بايثون؟",
+            opts: ["False", "None", "-1", "ValueError"],
+            ans: 2,
+            exp: "دالة find() ترجع -1 عندما لا تجد الحرف أو النص المطلوب."
+          }
+        ]
+      },
+      {
+        id: "ch10",
+        num: "Ch 10",
+        day: "اليوم 5 — الثلاثاء 22 ديسمبر",
+        title: "قراءة وكتابة الملفات في بايثون",
+        enTitle: "Reading and Writing Files in Python",
+        analogy: "تخيل فتح الملف مثل فتح خط اتصال بين البرنامج (في الذاكرة) والملف (على القرص الصلب). يجب فتحه بالوضع الصح (قراءة ولا كتابة ولا إضافة)، ووعند الانتهاء يجب إغلاق الخط بـ close() عشان ما تضيع البيانات!",
+        sections: [
+          {
+            heading: "1. أنواع الملفات وكائن الملف (File Object & Buffering)",
+            html: `
+              <p><em>(ملاحظة: في ملف محاضرات CS111 ينتقل المنهج مباشرة من Chapter 8 إلى Chapter 10.)</em></p>
+              <ul>
+                <li><strong><span class="en-term">Text Files</span>:</strong> بيانات نصية قابلة للقراءة البشرية (ASCII / Unicode) — وهي محور هذا الشابتر.</li>
+                <li><strong><span class="en-term">Binary Files</span>:</strong> بيانات ثنائية غير مقروءة مباشرة للإنسان.</li>
+                <li><strong><span class="en-term">Buffering / Cache</span>:</strong> لأن القراءة من القرص بطيئة، يقرأ الحاسب كمية أكبر من البيانات ويخزنها مؤقتاً في ذاكرة سريعة (Buffer/Cache) داخل الـ File Object.</li>
+              </ul>
+            `
+          },
+          {
+            heading: "2. فتح الملفات، الأوضاع (Modes)، القراءة والكتابة",
+            html: `
+              <div class="table-wrap">
+                <table class="info-table">
+                  <thead><tr><th>الوضع (Mode)</th><th>الوظيفة</th><th>تنبيه!</th></tr></thead>
+                  <tbody>
+                    <tr><td><code class="inline">"r"</code></td><td>قراءة (<span class="en-term">Read</span>)</td><td>الوضع الافتراضي؛ يقرأ من ملف موجود.</td></tr>
+                    <tr><td><code class="inline">"w"</code></td><td>كتابة (<span class="en-term">Write</span>)</td><td><strong>خطر!</strong> يمسح كل محتوى الملف السابق إذا كان موجوداً!</td></tr>
+                    <tr><td><code class="inline">"a"</code></td><td>إضافة (<span class="en-term">Append</span>)</td><td>يكتب في نهاية الملف <strong>بدون حذف</strong> المحتوى القديم.</td></tr>
+                  </tbody>
+                </table>
+              </div>
+              <pre class="code-box"># قراءة ملف سطراً بسطر
+f = open("temp.txt", "r")
+for line in f:
+    print(line)
+f.close()
+
+# كتابة إلى ملف
+f = open("temp.txt", "w")
+print("first line", file=f)
+f.close()</pre>
+            `
+          }
+        ],
+        traps: [
+          "أشهر سؤال اختبار في Ch 10: إذا أردنا إضافة سطر جديد لملف موجود بدون مسح محتواه القديم، تستخدمين وضع 'a' (Append) وليس 'w'!",
+          "الكتابة على ملف بالوضع 'w' تمسح كل البيانات القديمة فوراً.",
+          "يجب تذكّر f.close() بعد الانتهاء من القراءة أو الكتابة."
+        ],
+        quiz: [
+          {
+            topic: "أوضاع فتح الملف",
+            q: "إذا أردنا فتح ملف نصي موجود لإضافة جملة جديدة في نهايته بدون مسح المحتوى الأصلي، أي mode تختارين؟",
+            opts: ["'r'", "'w'", "'a'", "'x'"],
+            ans: 2,
+            exp: "وضع 'a' (Append) يضيف في نهاية الملف دون المساس بالمحتوى القديم، عكس 'w' الذي يمسحه بالكامل."
+          },
+          {
+            topic: "خطر الوضع w",
+            q: "ماذا يحدث لمحتويات ملف موجود أصلاً عند فتحه بالأمر open('data.txt', 'w')؟",
+            opts: ["تبقى كما هي", "تُمسح جميع محتوياته ويصبح فارغاً", "يعطي SyntaxError", "تُقرأ في الشاشة"],
+            ans: 1,
+            exp: "الوضع 'w' (Write) يفرّغ الملف الموجود ويمسح بياناته القديمة تماماً قبل الكتابة."
+          },
+          {
+            topic: "الـ Buffering",
+            q: "لماذا يستخدم كائن الملف (File Object) تقنية الـ Buffering / Cache؟",
+            opts: ["لتشفير الملف", "لأن القراءة من القرص بطيئة جداً فيتم تخزين البيانات مؤقتاً لتسريع الوصول", "لتحويل الملف إلى Binary", "لحذف الملف بعد القراءة"],
+            ans: 1,
+            exp: "القراءة من القرص الصلب بطيئة، لذا يضع بايثون نسخة مؤقتة من البيانات في الذاكرة (Buffer/Cache)."
+          },
+          {
+            topic: "الكتابة باستخدام print",
+            q: "أي أمر يكتب النص 'Hello' داخل كائن الملف المفتوح f؟",
+            opts: ["print('Hello', f)", "print('Hello', file=f)", "input('Hello', file=f)", "open('Hello', f)"],
+            ans: 1,
+            exp: "الصيغة الصحيحة في شرائح المادة هي: print('Hello', file=f)."
+          },
+          {
+            topic: "أنواع الملفات",
+            q: "ملفات النصوص (Text Files) تُخزَّن باستخدام ترميزات مثل:",
+            opts: ["ASCII و Unicode", "Binary فقط غير مقروء", "MP3 فقط", "Hex فقط"],
+            ans: 0,
+            exp: "Text files تتكون من نصوص مقروءة للإنسان مرمّزة بـ ASCII أو Unicode."
+          },
+          {
+            topic: "إغلاق الملف",
+            q: "ما الدالة المستخدمة لإغلاق الاتصال بالملف f بعد الانتهاء من القراءة أو الكتابة؟",
+            opts: ["f.stop()", "f.end()", "f.close()", "f.del()"],
+            ans: 2,
+            exp: "نغلق الملف دائماً بالأمر f.close() لحفظ التعديلات وتحرير موارد النظام."
+          }
+        ]
+      }
+    ];
+
+    // Fix Q5 of Ch5 explicitly so answer index matches the exact explanation!
+    CHAPTERS[4].quiz[4].ans = 1; // Odd!
+
+    const STORAGE_KEY = "cs111_study_quiz_ar_v1";
+    let state = { currentCh: "ch1", answers: {} }; // answers: { "ch1_0": 1 }
+
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed && typeof parsed === "object") state = parsed;
+      }
+    } catch (e) {}
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    function getTotalQuestions() {
+      return CHAPTERS.reduce((sum, c) => sum + c.quiz.length, 0);
+    }
+
+    function getChapterStats(ch) {
+      let answered = 0, correct = 0, wrong = 0;
+      const wrongItems = [];
+      ch.quiz.forEach((q, idx) => {
+        const key = ch.id + "_" + idx;
+        if (key in state.answers) {
+          answered++;
+          if (state.answers[key] === q.ans) correct++;
+          else {
+            wrong++;
+            wrongItems.push({ idx, q, picked: state.answers[key] });
+          }
+        }
+      });
+      const pct = answered > 0 ? Math.round((correct / answered) * 100) : null;
+      return { total: ch.quiz.length, answered, correct, wrong, pct, wrongItems };
+    }
+
+    function updateProgressBar() {
+      const total = getTotalQuestions();
+      let answered = 0, correct = 0, wrong = 0;
+      CHAPTERS.forEach(ch => {
+        const s = getChapterStats(ch);
+        answered += s.answered;
+        correct += s.correct;
+        wrong += s.wrong;
+      });
+      const acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+      document.getElementById("statAnswered").textContent = answered;
+      document.getElementById("statTotal").textContent = total;
+      document.getElementById("statCorrect").textContent = correct;
+      document.getElementById("statWrong").textContent = wrong;
+      document.getElementById("statAcc").textContent = acc + "%";
+      document.getElementById("progressBar").style.width = Math.round((answered / total) * 100) + "%";
+    }
+
+    function renderSidebar() {
+      const container = document.getElementById("chapterList");
+      let html = "";
+      let lastDay = "";
+      CHAPTERS.forEach(ch => {
+        if (ch.day !== lastDay) {
+          lastDay = ch.day;
+          html += `<div class="day-label">${ch.day}</div>`;
+        }
+        const s = getChapterStats(ch);
+        let badge = `<span class="ch-badge badge-none">${s.answered}/${s.total}</span>`;
+        if (s.answered > 0) {
+          if (s.pct < 60) badge = `<span class="ch-badge badge-weak">${s.pct}%</span>`;
+          else if (s.pct < 80) badge = `<span class="ch-badge badge-mid">${s.pct}%</span>`;
+          else badge = `<span class="ch-badge badge-strong">${s.pct}%</span>`;
+        }
+        html += `
+          <button class="ch-item ${state.currentCh === ch.id ? 'active' : ''}" onclick="selectChapter('${ch.id}')">
+            <div class="ch-item-meta">
+              <span class="ch-item-name">${ch.num}: ${ch.title}</span>
+              <span class="ch-item-sub">${ch.enTitle}</span>
+            </div>
+            ${badge}
+          </button>
+        `;
+      });
+      container.innerHTML = html;
+    }
+
+    function renderChapter() {
+      const chIndex = CHAPTERS.findIndex(c => c.id === state.currentCh);
+      const ch = CHAPTERS[chIndex] || CHAPTERS[0];
+      const s = getChapterStats(ch);
+      const container = document.getElementById("chapterContent");
+
+      let sectionsHtml = ch.sections.map(sec => `
+        <div class="section-block">
+          <h3>${sec.heading}</h3>
+          ${sec.html}
+        </div>
+      `).join("");
+
+      let trapsHtml = ch.traps.map(t => `<li>${t}</li>`).join("");
+
+      let quizHtml = ch.quiz.map((q, idx) => {
+        const key = ch.id + "_" + idx;
+        const picked = key in state.answers ? state.answers[key] : null;
+        const isAnswered = picked !== null;
+        const isRight = isAnswered && picked === q.ans;
+        const cardState = isAnswered ? (isRight ? "state-correct" : "state-wrong") : "";
+
+        const optsHtml = q.opts.map((opt, oIdx) => {
+          let cls = "";
+          let statusHtml = "";
+          if (isAnswered) {
+            if (oIdx === q.ans) {
+              cls = "opt-correct";
+              statusHtml = `<span class="opt-status status-green">✓ صح</span>`;
+            } else if (oIdx === picked && picked !== q.ans) {
+              cls = "opt-wrong";
+              statusHtml = `<span class="opt-status status-red">✗ خطأ</span>`;
+            } else {
+              cls = "opt-dim";
+            }
+          }
+          return `
+            <button class="opt-btn ${cls}" ${isAnswered ? "disabled" : ""} onclick="answerQuestion('${ch.id}', ${idx}, ${oIdx})">
+              <span>${opt}</span>
+              ${statusHtml}
+            </button>
+          `;
+        }).join("");
+
+        const fbHtml = isAnswered
+          ? `<div class="feedback-box show ${isRight ? 'ok' : 'err'}">
+              <strong>${isRight ? '✓ إجابة صحيحة (صح)!' : '✗ إجابة خاطئة (خطأ). الإجابة الصحيحة موضحة بالأخضر.'}</strong><br/>
+              ${q.exp}
+            </div>`
+          : "";
+
+        return `
+          <div class="q-card ${cardState}">
+            <div class="q-top">
+              <span class="q-num">سؤال ${idx + 1} من ${ch.quiz.length}</span>
+              <span class="q-topic">المحور: ${q.topic}</span>
+            </div>
+            <div class="q-text">${q.q.replace(/\n/g, "<br/>")}</div>
+            <div class="options-grid">${optsHtml}</div>
+            ${fbHtml}
+          </div>
+        `;
+      }).join("");
+
+      const prevCh = chIndex > 0 ? CHAPTERS[chIndex - 1] : null;
+      const nextCh = chIndex < CHAPTERS.length - 1 ? CHAPTERS[chIndex + 1] : null;
+
+      container.innerHTML = `
+        <div class="ch-header">
+          <div class="ch-tag-row">
+            <span class="ch-tag">${ch.num}</span>
+            <span class="ch-tag day">${ch.day}</span>
+          </div>
+          <h2>${ch.title}</h2>
+          <div class="en-sub">${ch.enTitle}</div>
+        </div>
+
+        <div class="analogy-box">
+          <h3>الفكرة ببساطة (ليش موجود هذا المفهوم؟)</h3>
+          <p>${ch.analogy}</p>
+        </div>
+
+        ${sectionsHtml}
+
+        <div class="trap-box">
+          <h3>⚠️ فخاخ الاختبار الشائعة في ${ch.num}</h3>
+          <ul>${trapsHtml}</ul>
+        </div>
+
+        <div class="quiz-section" id="quizTop">
+          <div class="quiz-header">
+            <h3>كويز ${ch.num} التفاعلي</h3>
+            <div style="display:flex; gap:8px; align-items:center; flex-wrap:wrap;">
+              <span class="quiz-score-pill">النتيجة: ${s.correct} صح / ${s.wrong} خطأ (${s.answered}/${s.total})</span>
+              ${s.answered > 0 ? `<button class="btn btn-danger-outline" style="padding:5px 11px; font-size:0.8rem;" onclick="resetChapter('${ch.id}')">إعادة الكويز</button>` : ""}
+            </div>
+          </div>
+          ${quizHtml}
+        </div>
+
+        <div class="btn-row">
+          <div>
+            ${prevCh ? `<button class="btn btn-secondary" onclick="selectChapter('${prevCh.id}')">→ ${prevCh.num}</button>` : ""}
+          </div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap;">
+            ${nextCh
+              ? `<button class="btn btn-primary" onclick="selectChapter('${nextCh.id}')">${nextCh.num}: الشابتر التالي ←</button>`
+              : `<button class="btn btn-success" onclick="switchView('analysis')">عرض تحليل نقاط الضعف النهائي ←</button>`
+            }
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAnalysis() {
+      const total = getTotalQuestions();
+      let answered = 0, correct = 0, wrong = 0, completedChapters = 0;
+      const chapterRows = CHAPTERS.map(ch => {
+        const s = getChapterStats(ch);
+        answered += s.answered;
+        correct += s.correct;
+        wrong += s.wrong;
+        if (s.answered === s.total) completedChapters++;
+        return { ch, s };
+      });
+
+      const acc = answered > 0 ? Math.round((correct / answered) * 100) : 0;
+
+      // Sort tested chapters from weakest to strongest
+      const tested = chapterRows.filter(r => r.s.answered > 0).sort((a, b) => a.s.pct - b.s.pct);
+      const untested = chapterRows.filter(r => r.s.answered === 0);
+
+      let weakFocusHtml = "";
+      if (tested.length === 0) {
+        weakFocusHtml = `<div class="analogy-box"><h3>لم يتم حل أي سؤال بعد!</h3><p>ابدأ بحل كويزات الشابترات من تبويب «الشرح والكويزات»، وسيتم تحليل نقاط الضعف تلقائياً وترتيب الشابترات من الأضعف للأقوى.</p></div>`;
+      } else {
+        const weakChapters = tested.filter(r => r.s.pct < 80);
+        const topFocus = weakChapters.length > 0 ? weakChapters : tested.slice(0, 2);
+        weakFocusHtml = `
+          <div class="trap-box" style="margin-top:0;">
+            <h3>🎯 أولويات التركيز والمراجعة (حسب النتيجة الحالية)</h3>
+            <ul>
+              ${topFocus.map(r => {
+                const label = r.s.pct < 60 ? "أولوية قصوى (ضعف واضح)" : r.s.pct < 80 ? "أولوية متوسطة (مراجعة أخطاء)" : "ممتاز — مراجعة سريعة فقط";
+                const topics = [...new Set(r.s.wrongItems.map(w => w.q.topic))].join("، ");
+                return `<li><strong>${r.ch.num} (${r.ch.title})</strong> — نسبتك ${r.s.pct}% — ${label}${topics ? `. المحاور التي تحتاج مراجعة: <strong>${topics}</strong>.` : "."}</li>`;
+              }).join("")}
+            </ul>
+          </div>
+        `;
+      }
+
+      const barsHtml = chapterRows.map(({ ch, s }) => {
+        const color = s.answered === 0 ? "#94a3b8" : s.pct < 60 ? "#dc2626" : s.pct < 80 ? "#d97706" : "#16a34a";
+        const statusLabel = s.answered === 0 ? "لم يُختبر بعد" : s.pct < 60 ? "يحتاج مراجعة مكثفة" : s.pct < 80 ? "متوسط — مراجعة الأخطاء" : "ممتاز — متقنة";
+        return `
+          <div class="bar-row">
+            <div class="bar-top">
+              <span>${ch.num}: ${ch.title}</span>
+              <span style="display:flex; gap:8px; align-items:center;">
+                <span style="color:${color};">${s.answered === 0 ? statusLabel : `${s.pct}% (${s.correct}/${s.answered}) — ${statusLabel}`}</span>
+                <button class="btn btn-secondary" style="padding:3px 9px; font-size:0.75rem;" onclick="selectChapter('${ch.id}'); switchView('study');">فتح</button>
+              </span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${s.answered === 0 ? 0 : s.pct}%; background:${color};"></div>
+            </div>
+          </div>
+        `;
+      }).join("");
+
+      const allMistakes = [];
+      chapterRows.forEach(({ ch, s }) => {
+        s.wrongItems.forEach(item => allMistakes.push({ ch, ...item }));
+      });
+
+      const mistakesHtml = allMistakes.length === 0
+        ? `<p style="color:var(--text-muted); font-size:0.93rem;">${answered === 0 ? "ما فيه أخطاء مسجلة بعد." : "أداء ممتاز! لا توجد أخطاء في الأسئلة التي تم حلها حتى الآن."}</p>`
+        : allMistakes.map(m => `
+            <div class="mistake-item">
+              <strong>${m.ch.num} — ${m.q.topic}</strong><br/>
+              <div style="margin:4px 0;">${m.q.q.replace(/\n/g, "<br/>")}</div>
+              <div style="font-size:0.85rem;">
+                الإجابة المختارة: <span style="color:var(--red-text); font-weight:700;">${m.q.opts[m.picked]} (خطأ)</span> |
+                الصح: <span style="color:var(--green-text); font-weight:700;">${m.q.opts[m.q.ans]} (صح)</span><br/>
+                <em>التفسير:</em> ${m.q.exp}
+              </div>
+            </div>
+          `).join("");
+
+      document.getElementById("analysisContent").innerHTML = `
+        <div class="ch-header">
+          <div class="ch-tag-row">
+            <span class="ch-tag">التشخيص الذكي</span>
+            <span class="ch-tag day">${completedChapters} / ${CHAPTERS.length} شابترات مكتملة</span>
+          </div>
+          <h2>تحليل نقاط الضعف وخطة التركيز للاختبار</h2>
+          <div class="en-sub">Weak Points Analysis & Exam Focus Priorities</div>
+        </div>
+
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="kpi-label">إجمالي الأسئلة المحلولة</div>
+            <div class="kpi-value">${answered} / ${total}</div>
+            <div class="kpi-sub">${untested.length > 0 ? `متبقي ${untested.length} شابتر لم يُختبر` : "تم إنهاء جميع الشابترات!"}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">نسبة الدقة الكلية</div>
+            <div class="kpi-value" style="color:${answered===0?'var(--text)':acc<60?'var(--red)':acc<80?'var(--amber)':'var(--green)'};">${acc}%</div>
+            <div class="kpi-sub">${correct} إجابة صحيحة</div>
+          </div>
+          <div class="kpi-card">
+            <div class="kpi-label">إجمالي الأخطاء للمراجعة</div>
+            <div class="kpi-value" style="color:${wrong>0?'var(--red)':'var(--green)'};">${wrong}</div>
+            <div class="kpi-sub">موصى بمراجعتها قبل الاختبار مباشرة</div>
+          </div>
+        </div>
+
+        ${weakFocusHtml}
+
+        <div class="section-block">
+          <h3>📊 الأداء في كل شابتر</h3>
+          ${barsHtml}
+        </div>
+
+        <div class="section-block">
+          <h3>❌ قائمة الأخطاء التي تحتاج مراجعة (${allMistakes.length})</h3>
+          ${mistakesHtml}
+        </div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="switchView('study')">العودة للشرح والكويزات</button>
+          <button class="btn btn-danger-outline" onclick="resetAll()">تصفير كل الإجابات</button>
+        </div>
+      `;
+    }
+
+    function renderPlan() {
+      document.getElementById("planContent").innerHTML = `
+        <div class="ch-header">
+          <div class="ch-tag-row">
+            <span class="ch-tag day">من الجمعة 18 ديسمبر إلى الأربعاء 23 ديسمبر 2026</span>
+          </div>
+          <h2>خطة الـ 6 أيام لمذاكرة CS111</h2>
+          <div class="en-sub">6-Day Exam Preparation Schedule (Day 6 = Exam Day)</div>
+        </div>
+        <p style="margin-bottom:14px; font-size:0.95rem;">قسمت لكم المنهج الكامل (9 شابترات من ملف المحاضرات — مع ملاحظة أن Ch 9 غير موجود في السلايدات) على 5 أيام مذاكرة، ويكون اليوم السادس (يوم الاختبار) للمراجعة المركّزة من تحليل نقاط الضعف فقط.</p>
+        <div class="plan-grid">
+          <div class="plan-card">
+            <div class="plan-day-title">اليوم 1 — الجمعة 18 ديسمبر</div>
+            <p><strong>Ch 1 + Ch 2</strong><br/>مكونات الحاسب، الـ CPU، الفلوتشارت والـ Pseudocode + التحويلات بين Binary و Decimal و Hex.<br/><em>الهدف:</em> حل كويز Ch1 و Ch2 بنسبة ≥ 80%.</p>
+          </div>
+          <div class="plan-card">
+            <div class="plan-day-title">اليوم 2 — السبت 19 ديسمبر</div>
+            <p><strong>Ch 3 + Ch 4</strong><br/>مقدمة بايثون، Compiler vs Interpreter، المتغيرات، <code>/ // % **</code>، تحويل الأنواع و <code>input()</code>.<br/><em>الهدف:</em> حفظ فرق <code>/</code> و <code>//</code> وحل كويز Ch3 و Ch4.</p>
+          </div>
+          <div class="plan-card">
+            <div class="plan-day-title">اليوم 3 — الأحد 20 ديسمبر</div>
+            <p><strong>Ch 5</strong><br/>الـ Boolean، الجمل الشرطية <code>if/elif/else</code>، أولوية <code>not/and/or</code>.<br/><em>الهدف:</em> التدرب على تتبع الشروط وحل كويز Ch5.</p>
+          </div>
+          <div class="plan-card">
+            <div class="plan-day-title">اليوم 4 — الإثنين 21 ديسمبر</div>
+            <p><strong>Ch 6 + Ch 7</strong><br/>الحلقات <code>while/for/range/break/continue</code> + الدوال، <code>None</code>، الـ Scope و <code>global</code>.<br/><em>الهدف:</em> أثقل يوم — يُفضّل تخصيص وقت لتتبع الكود وحل الكويزين.</p>
+          </div>
+          <div class="plan-card">
+            <div class="plan-day-title">اليوم 5 — الثلاثاء 22 ديسمبر</div>
+            <p><strong>Ch 8 + Ch 10</strong><br/>النصوص والقوائم والـ Tuples و List Comprehension + الملفات <code>r/w/a</code> و <code>close()</code>.<br/><em>الهدف:</em> إكمال جميع الكويزات ثم فتح تبويب «تحليل نقاط الضعف».</p>
+          </div>
+          <div class="plan-card exam-day">
+            <div class="plan-day-title">اليوم 6 — الأربعاء 23 ديسمبر (يوم الاختبار)</div>
+            <p><strong>مراجعة نقاط الضعف فقط!</strong><br/>لا تبدئين مذاكرة من الصفر. فتح تبويب «تحليل نقاط الضعف» وراجعي فقط الشابترات الأقل من 80% + قائمة الأخطاء + فخاخ الاختبار في كل شابتر.</p>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="selectChapter('ch1'); switchView('study');">البدء باليوم 1 (Ch 1) ←</button>
+        </div>
+      `;
+    }
+
+    function selectChapter(id) {
+      state.currentCh = id;
+      saveState();
+      renderSidebar();
+      renderChapter();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function answerQuestion(chId, qIdx, optIdx) {
+      const key = chId + "_" + qIdx;
+      if (key in state.answers) return;
+      state.answers[key] = optIdx;
+      saveState();
+      updateProgressBar();
+      renderSidebar();
+      renderChapter();
+    }
+
+    function resetChapter(chId) {
+      const ch = CHAPTERS.find(c => c.id === chId);
+      if (!ch) return;
+      ch.quiz.forEach((_, idx) => { delete state.answers[chId + "_" + idx]; });
+      saveState();
+      updateProgressBar();
+      renderSidebar();
+      renderChapter();
+    }
+
+    function resetAll() {
+      state.answers = {};
+      saveState();
+      updateProgressBar();
+      renderSidebar();
+      renderAnalysis();
+    }
+
+    function switchView(view) {
+      document.getElementById("viewStudy").classList.toggle("hidden", view !== "study");
+      document.getElementById("viewAnalysis").classList.toggle("hidden", view !== "analysis");
+      document.getElementById("viewPlan").classList.toggle("hidden", view !== "plan");
+
+      document.getElementById("tabStudy").classList.toggle("active", view === "study");
+      document.getElementById("tabAnalysis").classList.toggle("active", view === "analysis");
+      document.getElementById("tabPlan").classList.toggle("active", view === "plan");
+
+      if (view === "study") { renderSidebar(); renderChapter(); }
+      if (view === "analysis") renderAnalysis();
+      if (view === "plan") renderPlan();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // Init
+    updateProgressBar();
+    renderSidebar();
+    renderChapter();
+  </script>
+</body>
+</html>
